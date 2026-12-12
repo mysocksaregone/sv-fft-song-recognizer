@@ -1,0 +1,6 @@
+i2s_receiver.vcd
+sim
+top.asc
+top.bin
+top.json
+uart_tranmission.vcd
