@@ -61,8 +61,8 @@ module tb_i2s_receiver;
 
                 // data_valid should pulse after the final bit
                 if (i == 0) begin
-                    if (data_valid !== 1'b1)
-                        $error("data_valid was not asserted!");
+                    if (data_valid !== (channel == 1'b0))
+                         $error("data_valid incorrect for this channel!");
 
                     if (channel == 1'b0 && data_left !== sample)
                         $error("Left sample incorrect!");
