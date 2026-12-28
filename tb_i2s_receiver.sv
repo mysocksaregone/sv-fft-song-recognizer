@@ -1,4 +1,3 @@
-`include "i2s_receiver.sv"
 `timescale 1ns/1ps
 
 module tb_i2s_receiver;

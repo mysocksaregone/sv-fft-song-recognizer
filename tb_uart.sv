@@ -1,9 +1,8 @@
 `timescale 1ns/1ps
-`include "uart.sv"
 
 module tb_uart;
 
-    localparam CLKS_PER_BIT = 26;
+    localparam CLKS_PER_BIT = 217;
     localparam DATA_BITS = 8;
 
     logic clk = 1'b0;
@@ -24,9 +23,8 @@ module tb_uart;
         .done(done)
     );
 
-    // 12 mhz clock for board
     always begin
-        #41.6
+        #5
         clk = ~clk;
     end
 
@@ -66,7 +64,7 @@ module tb_uart;
     end
 
      initial begin
-        #(CLKS_PER_BIT * 83.333 * 20);
+        #(CLKS_PER_BIT * 10 * 20);
         $error("Timeout");
         $finish;
     end

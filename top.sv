@@ -1,13 +1,9 @@
-`include "i2s_receiver.sv"
-`include "uart.sv"
-`include "i2s_clk.sv"
-
 module top (
-    input  logic       clk, // 12 MHz oscillator
-    input wire       _8a, // mic_sd
-    output wire       _2a, // mic_sck
-    output wire        _5a, // mic_ws
-    output wire        _48b // tx
+    input  logic     clk, // 100 MHz oscillator
+    input logic mic_sd, // mic_sd
+    output logic mic_sck, // mic_sck
+    output logic mic_ws, // mic_ws
+    output logic uart_tx_pin // tx
 );
     // hold reset for 15 clock cycles
     logic [3:0] por_cnt = 4'd0;        // initialized by the FPGA bitstream
@@ -21,14 +17,14 @@ module top (
     // generate SCK and WS
     logic SCK;
     logic WS;
-    i2s_clk #(.HALF_DIV(6)) clkgen (
+    i2s_clk #(.HALF_DIV(50)) clkgen (
         .clk(clk),
         .reset_n(reset_n),
         .SCK(SCK),
         .WS(WS));
 
-    assign _2a = SCK;
-    assign _5a  = WS;
+    assign mic_sck = SCK;
+    assign mic_ws  = WS;
 
     // apply generated SCK and WS to i2s receiver
     logic [23:0] data_left;
@@ -38,7 +34,7 @@ module top (
     i2s_receiver #(.WORD_WIDTH(24)) i2s_rx (
         .SCK(SCK),
         .WS(WS),
-        .SD(_8a),
+        .SD(mic_sd),
         .reset_n(reset_n),
         .data_left(data_left),
         .data_right(data_right),
@@ -141,11 +137,11 @@ module top (
     end
 
 
-    uart #(.CLKS_PER_BIT(26), .DATA_BITS(8)) uart_tx (
+    uart #(.CLKS_PER_BIT(217), .DATA_BITS(8)) uart_tx (
         .clk(clk),
         .start(uart_start),
         .data(uart_data),
-        .tx_line(_48b),
+        .tx_line(uart_tx_pin),
         .done(uart_done)
     );
 

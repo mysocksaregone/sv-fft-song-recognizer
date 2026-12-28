@@ -1,8 +1,7 @@
 `timescale 1ns/1ps
-`include "top.sv"
 
 module tb_top;
-    localparam CLKS_PER_BIT = 26;
+    localparam CLKS_PER_BIT = 217;
     logic clk = 1'b0;
     logic mic_sd = 1'b0;
     wire sck;
@@ -13,10 +12,10 @@ module tb_top;
 
     top tud (
         .clk(clk),
-        ._8a(mic_sd),
-        ._2a(sck),
-        ._5a(ws),
-        ._48b(tx_line)
+        .mic_sd(mic_sd),
+        .mic_sck(sck),
+        .mic_ws(ws),
+        .uart_tx_pin(tx_line)
     );
     
     initial begin
@@ -25,9 +24,8 @@ module tb_top;
         #100 release tud.reset_n;
     end
 
-    // 12 mhz clock for board
     always begin
-        #41.6
+        #5
         clk = ~clk;
     end
 

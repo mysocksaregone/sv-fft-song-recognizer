@@ -1,6 +1,6 @@
 
 module uart #(
-    parameter CLKS_PER_BIT = 26, // 12 MHz/460800 baud = 26
+    parameter CLKS_PER_BIT = 26, // 100 MHz/460800 baud = 217
     parameter DATA_BITS = 8
 ) (
     input logic clk,
