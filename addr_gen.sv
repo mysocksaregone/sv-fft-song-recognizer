@@ -36,8 +36,8 @@ module addr_gen(
     assign position = butterfly_num & mask;
     
     
-    assign addr_a = (block << (stage_num + 1)) + position;
-    assign addr_W = position * (256 / ( 2 ** (stage_num)));
-    assign addr_b = addr_a + 2 ** stage_num;
+    assign addr_a = (9'(block) << (stage_num + 1)) + position;
+    assign addr_W = position << ( 8 - stage_num);
+    assign addr_b = addr_a + (9'd1 << stage_num);
     
 endmodule
